@@ -189,7 +189,7 @@ def main():
                     isNext = nextArticle.is_displayed()
 
         except TimeoutException as te:
-            print("押下済み")
+            print("押下済みか複数ページ")
 
     driver.close()
 
