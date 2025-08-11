@@ -1,17 +1,19 @@
 import time
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.common.exceptions import TimeoutException
+try:
+    from selenium import webdriver
+    from selenium.webdriver.support import expected_conditions as EC
+    from selenium.webdriver.common.by import By
+    from selenium.webdriver.support.ui import WebDriverWait
+    from selenium.common.exceptions import TimeoutException, NoSuchElementException
+except ImportError:
+    # Seleniumがインストールされていない場合のエラーハンドリング
+    print("Seleniumライブラリがインストールされていません。")
+    print("以下のコマンドでインストールしてください：pip install selenium")
+    raise
 import sys, pickle, os, json
 import urlOpen
 import subprocess
 from subprocess import PIPE
-from selenium.common.exceptions import NoSuchElementException
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 
 
 def main():

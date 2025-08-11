@@ -1,6 +1,12 @@
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
+try:
+    from selenium.webdriver.support import expected_conditions as EC
+    from selenium.webdriver.common.by import By
+    from selenium.webdriver.support.ui import WebDriverWait
+except ImportError:
+    # Seleniumがインストールされていない場合のエラーハンドリング
+    print("Seleniumライブラリがインストールされていません。")
+    print("以下のコマンドでインストールしてください：pip install selenium")
+    raise
 import pickle, os, json
 import urlOpen
 
@@ -21,8 +27,8 @@ wait = WebDriverWait(driver=driver, timeout=conf["TIMEOUT"])  # タイムアウ�
 
 # ログイン処理
 if driver.find_element(By.XPATH, '//*[@id="loginBox"]/p[1]/a'):
-    print("Press any key to continue...")
-    input()  # 任意のキーが押されるまで待機
+    # print("Press any key to continue...")
+    # input()  # 任意のキーが押されるまで待機
     driver.find_elements(By.XPATH, '//*[@id="loginBox"]/p[1]/a')[0].click()  # ログインボタン押下
     print("Press any key to continue...")
     input()  # 任意のキーが押されるまで待機   
@@ -30,16 +36,12 @@ if driver.find_element(By.XPATH, '//*[@id="loginBox"]/p[1]/a'):
     texts = driver.find_element(By.ID, "user_id")
     texts.send_keys(conf["USER_ID"])
     # 次へ押下
-    driver.find_elements(By.CLASS_NAME, "box-0px0px0px765px252-146-146-255-fs")[
-        0
-    ].click()
+    driver.find_elements(By.XPATH, '//*[@id="cta001"]')[0].click()
     wait.until(EC.visibility_of_all_elements_located((By.ID, "password_current")))
     texts = driver.find_element(By.ID, "password_current")
     texts.send_keys(conf["PASSWORD"])
     # ログイン押下
-    driver.find_elements(By.CLASS_NAME, "box-0px0px0px765px252-146-146-255-fs")[
-        2
-    ].click()
+    driver.find_elements(By.XPATH, '//*[@id="cta011"]')[0].click()
     # クッキーを保存する
     wait.until(EC.presence_of_all_elements_located)
     wait.until(
