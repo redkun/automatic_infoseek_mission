@@ -9,7 +9,7 @@ json_file = open("settings.json", "r", encoding="utf-8_sig")
 conf = json.load(json_file)
 
 if os.path.exists(conf["COOKIES_FILE"]):
-    choice = input("クッキーは設定済みです、更新しますか [y/N]: ").lower()
+    choice = input("クッキーは設定済みです。更新しますか [y/N]: ").lower()
     if choice in ["y", "ye", "yes"]:
         pass
     else:
@@ -19,7 +19,7 @@ if os.path.exists(conf["COOKIES_FILE"]):
 driver = urlOpen.url_open(conf)
 wait = WebDriverWait(driver=driver, timeout=conf["TIMEOUT"])  # タイムアウト時間の設定
 
-# ログイン
+# ログイン処理
 if driver.find_element(By.XPATH, '//*[@id="loginBox"]/p[1]/a'):
     print("Press any key to continue...")
     input()  # 任意のキーが押されるまで待機
@@ -47,5 +47,5 @@ if driver.find_element(By.XPATH, '//*[@id="loginBox"]/p[1]/a'):
     )
     cookies = driver.get_cookies()
     pickle.dump(cookies, open(conf["COOKIES_FILE"], "wb"))
-    print("クッキーを保存しました")
+    print("クッキーを保存しました。")
     driver.close()

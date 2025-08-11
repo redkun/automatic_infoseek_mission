@@ -9,7 +9,7 @@ def url_open(conf):
     chrome_options.add_argument('--allow-insecure-localhost')  # ローカルSSLも許可
     chrome_options.add_argument("--log-level=3")
     driver = webdriver.Chrome(
-        service=Service(ChromeDriverManager().install()),  # ドライバーの場所自動調整
+        service=Service(ChromeDriverManager().install()),  # ドライバーの場所を自動調整
         options=chrome_options
     )
 

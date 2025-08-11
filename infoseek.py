@@ -27,9 +27,9 @@ def main():
     wait = WebDriverWait(
         driver=driver, timeout=conf["TIMEOUT"]
     )  # タイムアウト時間の設定
-    wait_article = WebDriverWait(driver=driver, timeout=2)  # タイムアウト時間の設定
+    wait_article = WebDriverWait(driver=driver, timeout=2)  # 記事用タイムアウト時間の設定
 
-    # クッキーファイルの有無
+    # クッキーファイルの有無確認
     if os.path.exists(conf["COOKIES_FILE"]):
         cookies = pickle.load(open(conf["COOKIES_FILE"], "rb"))  # クッキーを読み込む
         for c in cookies:  # クッキーを設定する
@@ -87,7 +87,8 @@ def main():
     # driver.switch_to.default_content()
 
     # トピックを開く
-    driver.find_element(By.XPATH, f"//a[contains(text(), '{article_conf["category"]}')]").click()
+    driver.find_element(By.XPATH, f'//a[contains(text(), "{article_conf["category"]}")]').click()
+
 
     # URLの一覧を取得
     time.sleep(1)
@@ -202,12 +203,12 @@ def argument():
     ret = {}
     ret["start_article"] = 1
     ret["end_article"] = 11
-    ret["category"] = "ライフ"  # カテゴリ 総合 芸能 社会 スポーツ 経済 国際 IT ライフ
+    ret["category"] = "ライフ"  # カテゴリ: 総合 芸能 社会 スポーツ 経済 国際 IT ライフ
     args = sys.argv
     if len(args) == 2:
         if args[1] == "--help" or args[1] == "-h":
             print(
-                "python infoseek.py [開始する記事(1-20)] [終了する記事(1-20)] [カテゴリ( 総合 芸能 社会 スポーツ 経済 国際 IT ライフ)]\npython infoseek.py 引数なし(開始する記事:1 記事の数:20 カテゴリ:ライフ)"
+                "python infoseek.py [開始する記事(1-20)] [終了する記事(1-20)] [カテゴリ(総合 芸能 社会 スポーツ 経済 国際 IT ライフ)]\npython infoseek.py 引数なし(開始する記事:1 記事の数:20 カテゴリ:ライフ)"
             )
             exit()
     elif len(args) == 4:
@@ -215,7 +216,7 @@ def argument():
         ret["end_article"] = int(args[2]) + 1  # 記事の数
         ret["category"] = args[3]  # カテゴリ
         if ret["start_article"] >= ret["end_article"]:
-            print("記事の開始終了を確認してください")
+            print("記事の開始終了を確認してください。")
             exit()
     return ret
 
