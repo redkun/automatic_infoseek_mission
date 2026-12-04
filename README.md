@@ -1,19 +1,28 @@
-# automatic_infoseek_mission
-Infoseekミッションの自動化
+# automatic_infoseek_mission_playwright
 
-## 使用方法
+Infoseekミッションの自動化（Playwright版）
+
+## セットアップ
+
 - Pythonをインストールしてパスを通しておく
-- Seleniumをインストールする
-    - `pip install selenium`
-- `settings_sample.json`を`settings.json`に変更し、楽天のユーザーIDとパスワードを記入する
-- `pip install urllib3`
-- `pip install webdriver-manager`
+- Google Chromeをインストールしておく
+- このディレクトリで依存パッケージをインストールする
+  - `python -m pip install -r requirements.txt`
+- `settings_sample.json`を`settings.json`にコピーし、楽天のユーザーIDとパスワードを設定する
+
+初回はログインと追加認証を手動で行います。ログイン後、ブラウザーの状態は
+`infoseek-state.json`に保存されます。Selenium版の`.pkl` cookieファイルは使用できません。
+Playwrightはインストール済みのGoogle Chromeを起動します。
+ブラウザーの表示位置は設定ファイルの`POSITION`で`[X, Y]`（画面左上からの座標）として指定できます。
 
 ## 実行
-- `python infoseekLogin.py` - ログイン処理を実行
-- `python infoseek.py` - 引数なしの場合（開始する記事:1、記事の数:10、カテゴリ:ライフ）
+
+- `python infoseekLogin.py` - ログインし、ブラウザー状態を保存
+- `python infoseek.py` - 引数なしの場合（記事1～20、カテゴリ:ライフ）
 - `python infoseek.py [開始する記事(1-20)] [終了する記事(1-20)] [カテゴリ(総合 芸能 社会 スポーツ 経済 国際 IT ライフ)]`
+- `python infoseek.py --all` - 全カテゴリの1～20番目の記事を処理
 - `python infoseek.py -h` または `--help` - ヘルプを表示
 
 ## サイト
+
 - [Infoseekミッションの自動化](https://diy-r.hatenablog.jp/entry/2023/06/04/Infoseek%E3%83%9F%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%AE%E8%87%AA%E5%8B%95%E5%8C%96)

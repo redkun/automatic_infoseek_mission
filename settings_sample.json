@@ -1,5 +1,5 @@
 {
-    "COOKIES_FILE": "infoseek.pkl",
+    "STORAGE_STATE_FILE": "infoseek-state.json",
     "WEB_URL": "https://www.infoseek.co.jp/",
     "TIMEOUT": 30,
     "USER_ID": "",
@@ -13,10 +13,10 @@
         1000
     ],
     "COMMENT": {
-        "COOKIES_FILE": "クッキーのファイル名",
+        "STORAGE_STATE_FILE": "Playwrightのブラウザー状態ファイル名",
         "WEB_URL": "infoseekサイトのURL",
         "TIMEOUT": "タイムアウト値(秒)",
-        "USER_ID": "楽天のユーザID",
+        "USER_ID": "楽天のユーザーID",
         "PASSWORD": "楽天のパスワード",
         "POSITION": "画面を表示する位置",
         "WINDOW_SIZE": "表示する画面サイズ"
