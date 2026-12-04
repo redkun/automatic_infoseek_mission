@@ -136,6 +136,14 @@ def main():
         # 一番下までスクロール
         driver.execute_script("window.scrollBy(0, document.body.scrollHeight);")
 
+        # 一番下へ
+        driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
+
+        # 45回分上スクロール
+        for _ in range(45):
+            driver.execute_script("window.scrollBy(0, -100);")
+            time.sleep(0.05)
+
         try:
             wait_article.until(
                 EC.visibility_of_all_elements_located(
