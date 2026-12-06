@@ -198,8 +198,19 @@ def prepare_article_for_mission(
         "}"
     )
     reaction_container = page.locator("#reaction-icon-container")
-    if reaction_container.count():
-        reaction_container.scroll_into_view_if_needed()
+    if reaction_container.is_visible():
+        try:
+            reaction_container.scroll_into_view_if_needed(timeout=timeout_ms)
+        except PlaywrightTimeoutError:
+            print(
+                f"{article_number}番目の記事: "
+                "リアクション領域へスクロールできませんでした。"
+            )
+    else:
+        print(
+            f"{article_number}番目の記事: "
+            "リアクション領域が非表示のため、スクロールをスキップします。"
+        )
     return False
 
 

@@ -20,8 +20,9 @@ class PrepareArticleForMissionTests(unittest.TestCase):
         self.button.click.side_effect = lambda **kwargs: self.events.append("click")
         self.reaction_container = Mock()
         self.reaction_container.count.return_value = 1
-        self.reaction_container.scroll_into_view_if_needed.side_effect = lambda: (
-            self.events.append("reaction-scroll")
+        self.reaction_container.is_visible.return_value = True
+        self.reaction_container.scroll_into_view_if_needed.side_effect = (
+            lambda **kwargs: self.events.append("reaction-scroll")
         )
         self.page = Mock()
         self.page.locator.side_effect = lambda selector: (
@@ -44,7 +45,9 @@ class PrepareArticleForMissionTests(unittest.TestCase):
         self.assertEqual(self.events[-1], "reaction-scroll")
         self.assertEqual(self.events.count("page-scroll"), 1)
         self.button.click.assert_called_once_with(timeout=1000)
-        self.reaction_container.scroll_into_view_if_needed.assert_called_once_with()
+        self.reaction_container.scroll_into_view_if_needed.assert_called_once_with(
+            timeout=1000
+        )
 
     def test_skips_already_active_naruhodo_reaction(self) -> None:
         self.button.get_attribute.return_value = (
@@ -96,7 +99,31 @@ class PrepareArticleForMissionTests(unittest.TestCase):
         self.assertEqual(self.events[-1], "reaction-scroll")
         self.assertEqual(self.events.count("page-scroll"), 1)
         self.button.click.assert_not_called()
-        self.reaction_container.scroll_into_view_if_needed.assert_called_once_with()
+        self.reaction_container.scroll_into_view_if_needed.assert_called_once_with(
+            timeout=1000
+        )
+
+    def test_skips_reaction_scroll_when_container_is_hidden(self) -> None:
+        self.button.wait_for.side_effect = PlaywrightTimeoutError("not found")
+        self.reaction_container.is_visible.return_value = False
+
+        prepare_article_for_mission(self.page, 3, 1000)
+
+        self.reaction_container.is_visible.assert_called_once_with()
+        self.reaction_container.scroll_into_view_if_needed.assert_not_called()
+
+    def test_continues_when_reaction_scroll_times_out(self) -> None:
+        self.button.wait_for.side_effect = PlaywrightTimeoutError("not found")
+        self.reaction_container.scroll_into_view_if_needed.side_effect = (
+            PlaywrightTimeoutError("not visible")
+        )
+
+        already_pressed = prepare_article_for_mission(self.page, 3, 1000)
+
+        self.assertFalse(already_pressed)
+        self.reaction_container.scroll_into_view_if_needed.assert_called_once_with(
+            timeout=1000
+        )
 
 
 if __name__ == "__main__":
